@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Калории по фото</title>
+<meta name="claude:search" content="Трекер калорий: сфотографируйте блюдо, и ИИ оценит калорийность. Кольцо дневной нормы, дневник питания, статистика по дням, аккаунт. Стиль iOS 26 «жидкое стекло» в белом, розовом и сером.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#fff;--ink:#211e26;--muted:#8f8a99;--pink:#ff3e7f;--soft:#ff8fb3;--pale:#ffe6ef;--track:#e6e4ea;--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.95);--sheet:rgba(250,249,252,.9);--danger:#e24b4b;--dpale:#fde8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141318;--ink:#f6f4f8;--muted:#9b96a5;--pale:#41222f;--track:#3a3841;--glass:rgba(48,45,56,.55);--edge:rgba(255,255,255,.14);--sheet:rgba(28,26,34,.92);--dpale:#40201f}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Nunito","Segoe UI",sans-serif;font-weight:700;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(420px 360px at 8% 4%,rgba(255,62,127,.22),transparent 70%),radial-gradient(380px 380px at 100% 38%,rgba(150,145,165,.28),transparent 70%),radial-gradient(360px 300px at 0% 100%,rgba(255,143,179,.2),transparent 70%)}
+.wrap{max-width:460px;margin:0 auto;padding:26px 18px 130px}
+.g{background:var(--glass);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--edge);box-shadow:0 12px 34px rgba(33,30,38,.09),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.2);border-radius:32px;padding:20px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--pink);background:var(--pale);border-radius:99px;padding:6px 13px;margin-bottom:14px}
+h1{font-size:28px;font-weight:900;line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin:8px 0 24px;font-weight:600}
+.lab{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 8px 4px;letter-spacing:.3px}
+.in{width:100%;padding:15px 18px;border-radius:20px;border:1.5px solid var(--track);background:var(--glass);color:var(--ink);font:inherit;font-size:16px}
+.in:focus{outline:2px solid var(--pink);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:15px 22px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}.full{width:100%}
+.b1{background:linear-gradient(135deg,var(--soft),var(--pink));color:#fff;box-shadow:0 10px 24px rgba(255,62,127,.38),inset 0 1px 0 rgba(255,255,255,.4)}
+.b2{background:var(--ink);color:var(--bg)}.b3{background:var(--glass);color:var(--ink);border:1.5px solid var(--track)}.b4{background:var(--dpale);color:var(--danger)}.b5{background:var(--pale);color:var(--pink)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px}.col{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:13px 16px;border-radius:20px;border:1.5px solid var(--track);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer}
+.opt.on{border-color:var(--pink);background:var(--pale)}.opt small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--pink)}
+.seg{flex:1;height:5px;border-radius:9px;background:var(--track)}.seg.on{background:var(--pink)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.ib{width:42px;height:42px;border-radius:16px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ring{position:relative;width:236px;height:236px;margin:2px auto 0}.ring svg{transform:rotate(-90deg)}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:50px;font-weight:900;line-height:1}.chip{margin-top:10px;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:800;background:var(--pale);color:var(--pink)}.chip.o{background:var(--dpale);color:var(--danger)}
+.mac{flex:1;background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:12px 13px}
+.mac b{display:block;font-size:17px;font-weight:900}.mac span{font-size:11.5px;color:var(--muted);font-weight:700}.bar{height:6px;border-radius:9px;background:var(--track);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.cap{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.6px;margin:26px 4px 10px}
+.ent{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;border-radius:26px}
+.th{width:48px;height:48px;border-radius:17px;object-fit:cover;background:var(--pale);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--pink)}
+.ent .n{flex:1;min-width:0}.ent .n b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ent .n span{font-size:12px;color:var(--muted);font-weight:600}
+.x{width:30px;height:30px;border-radius:11px;border:0;background:var(--pale);color:var(--pink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tabs{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;z-index:20}
+.tb{position:relative;display:flex;align-items:center;padding:8px 20px;border-radius:99px;background:var(--glass);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--edge);box-shadow:0 14px 34px rgba(33,30,38,.16),inset 0 1.5px 0 rgba(255,255,255,.7)}
+.tb button.t{width:56px;height:46px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.t.on{color:var(--pink)}
+.fab{margin:0 14px;width:60px;height:60px;border-radius:50%;border:3px solid var(--edge);background:linear-gradient(135deg,var(--soft),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(255,62,127,.5);cursor:pointer;transform:translateY(-16px)}
+.ov{position:fixed;inset:0;background:rgba(20,18,26,.4);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sh{background:var(--sheet);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;border-radius:36px 36px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom,0px));border:1px solid var(--edge)}
+.hd{width:42px;height:5px;border-radius:9px;background:var(--track);margin:6px auto 16px}
+.sht{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:18px;font-weight:900}
+.drop{border:1.5px dashed var(--track);border-radius:26px;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--muted);font-size:14px}
+.pv{position:relative;border-radius:24px;overflow:hidden;margin-bottom:14px}.pv img{width:100%;max-height:230px;object-fit:cover;display:block}
+.ld{position:absolute;inset:0;background:rgba(20,18,26,.55);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#fff;font-size:13px}
+.spin{animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--track);font-size:14px;gap:10px}.li span:last-child{color:var(--muted);text-align:right}
+.err{color:var(--danger);font-size:13px;display:flex;gap:8px;align-items:center}
+.lk{color:var(--pink);font-weight:800;cursor:pointer}.av{width:46px;height:46px;border-radius:17px;background:linear-gradient(135deg,var(--soft),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:16px;font-weight:900}.dh b{color:var(--pink)}
+.er{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--track);font-size:14px}.er span{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=document.getElementById.bind(document),app=$("app");
+const I={
+ cam:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+ up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>',
+ x:'<path d="M18 6L6 18M6 6l12 12"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ set:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/>',
+ l:'<path d="M15 18l-6-6 6-6"/>',r:'<path d="M9 18l6-6-6-6"/>',
+ al:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+ fl:'<path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-3s2 1 2 4a5 5 0 0 1-10 0c0-5 4-6 4-10z"/>',
+ re:'<path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/>',
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
+ bar:'<path d="M4 20V10M12 20V4M20 20v-6"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ tr:'<path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/>',
+ ld:'<circle cx="12" cy="12" r="9" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9"/>'};
+const ic=(n,s=20,c="")=>`<svg class="${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}},keys(p){try{return Object.keys(localStorage).filter(k=>k.startsWith(p))}catch{return[]}}};
+const pad=n=>String(n).padStart(2,"0");
+const dstr=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const tstr=()=>{const d=new Date();return`${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const ACT=[["sedentary","Малоподвижный","Мало или нет упражнений",1.2],["light","Лёгкая активность","1–3 тренировки в неделю",1.375],["moderate","Средняя активность","3–5 тренировок в неделю",1.55],["active","Высокая активность","6–7 тренировок в неделю",1.725],["very","Очень высокая","Физическая работа и спорт",1.9]];
+const GOAL=[["lose","Снижение веса","дефицит ~500 ккал",-500],["keep","Поддержание веса","баланс калорий",0],["gain","Набор массы","профицит ~300 ккал",300]];
+function age(b){const t=new Date(),d=new Date(b);let a=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()==d.getMonth()&&t.getDate()<d.getDate()))a--;return a}
+function goalKcal(p){const base=10*p.w+6.25*p.h-5*age(p.b);const bmr=p.g=="m"?base+5:base-161;return Math.max(1100,Math.round(bmr*ACT.find(a=>a[0]==p.a)[3]+GOAL.find(g=>g[0]==p.t)[3]))}
+let S={ph:"auth",mode:"signup",acc:ST.get("acc"),prof:ST.get("prof"),ents:[],d:{g:"f",a:"moderate",t:"keep"},step:0,err:"",scan:null,set:false,days:null};
+if(S.acc&&ST.get("session")){S.ph=S.prof?"home":"ob";S.ents=ST.get("log:"+dstr())||[]}else if(S.acc)S.mode="login";
+const saveLog=()=>ST.set("log:"+dstr(),S.ents);
+const field=(k,lab,ph,t="text",ex="")=>`<div><div class="lab">${lab}</div><input class="in" data-k="${k}" type="${t}" placeholder="${ph}" value="${esc(S.d[k]||"")}" ${ex}></div>`;
+const opts=(arr,key,cur,act)=>arr.map(a=>`<button class="opt ${cur==a[0]?"on":""}" data-a="${act}" data-v="${a[0]}"><div>${a[1]}<small>${a[2]}</small></div>${cur==a[0]?'<div class="dot"></div>':""}</button>`).join("");
+function ringHTML(c,g){const s=236,w=22,r=(s-w)/2,L=2*Math.PI*r,p=Math.min(1,c/g),o=c>g;
+return`<div class="ring"><svg width="${s}" height="${s}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o?"#ff7a7a":"#ff8fb3"}"/><stop offset="1" stop-color="${o?"#e24b4b":"#ff3e7f"}"/></linearGradient></defs><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${w}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="url(#rg)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" style="transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1)"/></svg><div class="mid"><div class="big">${Math.round(c)}</div><div style="color:var(--muted);font-size:13px;margin-top:4px">из ${g} ккал</div><div class="chip ${o?"o":""}">${o?"Превышено на "+Math.round(c-g):"Осталось "+Math.round(g-c)} ккал</div></div></div>`}
+const mac=(l,v,t,c)=>`<div class="mac"><span>${l}</span><b>${Math.round(v)}<span> / ${Math.round(t)} г</span></b><div class="bar"><i style="width:${Math.min(100,t?v/t*100:0)}%;background:${c}"></i></div></div>`;
+const tabs=a=>`<div class="tabs"><div class="tb"><button class="t ${a=="h"?"on":""}" data-a="home">${ic("home",23)}Главная</button><button class="fab" data-a="scan" aria-label="Добавить">${ic("plus",28)}</button><button class="t ${a=="s"?"on":""}" data-a="stats">${ic("bar",23)}Статистика</button></div></div>`;
+function view(){
+ if(S.ph=="auth"){const su=S.mode=="signup";return`<div class="wrap" style="padding-top:50px"><span class="badge">КАЛОРИИ ПО ФОТО</span><h1>${su?"Создать аккаунт":"С возвращением"}</h1><p class="sub">${su?"Данные и дневник питания сохранятся в вашем профиле.":"Войдите, чтобы продолжить вести дневник."}</p><div class="g col" style="gap:14px">${su?field("name","Имя","Как вас называть"):""}${field("email","Email","you@example.com","email")}${field("pw","Пароль","Минимум 4 символа","password")}${S.err?`<div class="err">${ic("al",16)}${esc(S.err)}</div>`:""}<button class="btn b1 full" data-a="auth">${su?"Создать аккаунт":"Войти"}</button></div><p style="text-align:center;margin-top:18px;font-size:14px;color:var(--muted)">${su?"Уже есть аккаунт? ":"Нет аккаунта? "}<span class="lk" data-a="sw">${su?"Войти":"Создать"}</span></p></div>`}
+ if(S.ph=="ob"){const d=S.d,ok=S.step==0?d.b:S.step==1?(+d.h>0&&+d.w>0):true;
+ const body=S.step==0?`<div class="lab">Пол</div><div class="row" style="margin-bottom:20px">${[["f","Женский"],["m","Мужской"]].map(x=>`<button class="opt ${d.g==x[0]?"on":""}" style="justify-content:center" data-a="gen" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>${field("b","Дата рождения","","date",`max="${dstr()}"`)}`:S.step==1?`${field("h","Рост, см","напр. 168","number",'inputmode="numeric"')}<div style="height:16px"></div>${field("w","Вес, кг","напр. 62","number",'inputmode="decimal"')}`:`<div class="lab">Активность</div><div class="col" style="margin-bottom:18px">${opts(ACT,"a",d.a,"act")}</div><div class="lab">Цель</div><div class="col">${opts(GOAL,"t",d.t,"goal")}</div>`;
+ return`<div class="wrap" style="padding-top:46px"><span class="badge">ПЕРВЫЙ ЗАПУСК</span><h1>Рассчитаем вашу дневную норму</h1><p class="sub">Кольцо на главном экране покажет вашу личную норму калорий.</p><div class="row" style="gap:6px;margin-bottom:20px">${[0,1,2].map(i=>`<div class="seg ${i<=S.step?"on":""}"></div>`).join("")}</div><div class="g">${body}</div><div class="row" style="margin-top:18px">${S.step>0?`<button class="btn b3" data-a="back">${ic("l",16)}Назад</button>`:""}${S.step<2?`<button class="btn b2 full" data-a="next" ${ok?"":"disabled"}>Далее ${ic("r",16)}</button>`:`<button class="btn b1 full" data-a="fin">Рассчитать норму ${ic("fl",16)}</button>`}</div></div>`}
+ if(S.ph=="stats"){return`<div class="wrap"><div class="top"><div style="display:flex;gap:12px;align-items:center"><button class="ib" data-a="home">${ic("l")}</button><h1 style="font-size:24px">Статистика</h1></div></div>${S.days===null?'<div style="text-align:center;padding:40px">'+ic("ld",28,"spin")+"</div>":S.days.length?S.days.map(x=>`<div class="g" style="margin-bottom:14px"><div class="dh"><span style="text-transform:capitalize">${x.l}</span><b>${x.t} ккал</b></div>${x.e.map(e=>`<div class="er"><span>${esc(e.time)}</span><b>${+e.cal} ккал</b></div>`).join("")}</div>`).join(""):'<div class="g" style="text-align:center;color:var(--muted)">Пока нет записей.</div>'}</div>${tabs("s")}`}
+ const e=S.ents,c=e.reduce((s,x)=>s+x.cal,0),sm=k=>e.reduce((s,x)=>s+(x[k]||0),0),G=S.prof.kcal;
+ return`<div class="wrap"><div class="top"><div><div style="font-size:12px;color:var(--muted);letter-spacing:1px">ПРИВЕТ, ${esc(S.acc.name).toUpperCase()}</div><h1 style="font-size:22px">${new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long"})}</h1></div><button class="ib" data-a="set" aria-label="Настройки">${ic("set")}</button></div><div class="g" style="padding:26px 18px">${ringHTML(c,G)}<div class="row" style="gap:8px;margin-top:22px">${mac("Белки",sm("p"),G*.3/4,"var(--pink)")}${mac("Жиры",sm("f"),G*.3/9,"#e2a33a")}${mac("Углеводы",sm("c"),G*.4/4,"#4e86c6")}</div></div><div class="cap">ДНЕВНИК ПРИЁМОВ ПИЩИ</div>${e.length?e.map(x=>`<div class="g ent">${x.th?`<img class="th" src="${esc(x.th)}" alt="">`:`<div class="th">${ic("fl")}</div>`}<div class="n"><b>${esc(x.name)}</b><span>${esc(x.time)} · ${+x.cal} ккал</span></div><button class="x" data-a="del" data-v="${x.id}" aria-label="Удалить">${ic("x",14)}</button></div>`).join(""):'<div class="g" style="text-align:center;color:var(--muted);font-size:14px">Пока пусто. Нажмите «+», чтобы добавить блюдо по фото.</div>'}</div>${tabs("h")}`}
+function sheet(){
+ if(S.scan){const s=S.scan;let b="";
+ if(s.st=="idle")b=`<div class="drop"><div class="av" style="width:58px;height:58px;border-radius:50%;background:var(--pale);color:var(--pink)">${ic("cam",28)}</div>Сфотографируйте блюдо или загрузите фото<div class="row" style="width:100%"><button class="btn b1 full" data-a="cam">${ic("cam",16)}Снять</button><button class="btn b5 full" data-a="file">${ic("up",16)}Загрузить</button></div></div><input id="fc" type="file" accept="image/*" capture="environment" hidden><input id="ff" type="file" accept="image/*" hidden>`;
+ else{b=`<div class="pv"><img src="${s.pv}" alt="Фото блюда">${s.st=="load"?`<div class="ld">${ic("ld",26,"spin")}Анализируем блюдо…</div>`:""}</div>`;
+ if(s.st=="err")b+=`<div style="text-align:center"><div style="color:var(--danger);margin-bottom:8px">${ic("al",26)}</div><p style="color:var(--muted);font-size:14px;margin-bottom:14px">${esc(s.msg)}</p><button class="btn b3 full" data-a="retry">${ic("re",15)}Попробовать снова</button></div>`;
+ if(s.st=="ok"){const r=s.r;b+=`<div style="font-size:11px;color:var(--muted);letter-spacing:1.2px">РАСПОЗНАНО</div><div style="font-size:22px;font-weight:900;margin:4px 0 10px">${esc(r.dish_name)}</div><div class="li" style="align-items:baseline"><span style="color:var(--ink);font-size:15px">Калорийность</span><span style="font-size:34px;font-weight:900;color:var(--pink)">${+r.total_calories}</span></div><div class="row" style="gap:8px;margin:12px 0">${mac("Белки",r.protein_g,r.protein_g||1,"var(--pink)")}${mac("Жиры",r.fat_g,r.fat_g||1,"#e2a33a")}${mac("Углеводы",r.carbs_g,r.carbs_g||1,"#4e86c6")}</div>${(r.items||[]).map(i=>`<div class="li"><span style="color:var(--ink)">${esc(i.name)}</span><span>${esc(i.portion)} · ${+i.calories} ккал</span></div>`).join("")}${r.note?`<p style="font-size:12.5px;color:var(--muted);margin-top:10px;font-weight:600">${esc(r.note)}</p>`:""}<div class="row" style="margin-top:18px"><button class="btn b3" data-a="retry">Отмена</button><button class="btn b1 full" data-a="add">Добавить ${ic("plus",16)}</button></div>`}}
+ return`<div class="ov" data-a="closeov"><div class="sh"><div class="hd"></div><div class="sht">Добавить блюдо<button class="ib" style="width:38px;height:38px" data-a="close" aria-label="Закрыть">${ic("x",18)}</button></div>${b}</div></div>`}
+ if(S.set){const d=S.d;return`<div class="ov" data-a="closeov"><div class="sh"><div class="hd"></div><div class="sht">Настройки<button class="ib" style="width:38px;height:38px" data-a="close" aria-label="Закрыть">${ic("x",18)}</button></div><div class="g row" style="align-items:center;padding:14px;margin-bottom:16px"><div class="av">${esc(S.acc.name[0]||"?").toUpperCase()}</div><div><div style="font-weight:900">${esc(S.acc.name)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(S.acc.email)}</div></div></div>${field("w","Вес, кг","","number",'inputmode="decimal"')}<div class="lab" style="margin-top:16px">Активность</div><div class="col" style="margin-bottom:16px">${opts(ACT,"a",d.a,"act")}</div><div class="lab">Цель</div><div class="col">${opts(GOAL,"t",d.t,"goal")}</div><button class="btn b1 full" style="margin-top:20px" data-a="savep">Сохранить</button><button class="btn b3 full" style="margin-top:10px" data-a="logout">${ic("out",16)}Выйти из аккаунта</button><button class="btn b4 full" style="margin-top:10px" data-a="reset">${ic("tr",16)}Удалить все данные</button></div></div>`}
+ return""}
+function R(){const sc=window.scrollY;app.innerHTML=view()+sheet();window.scrollTo(0,sc)}
+async function loadStats(){S.days=ST.keys("log:").map(k=>({k,e:ST.get(k)||[]})).filter(x=>x.e.length).sort((a,b)=>a.k<b.k?1:-1).map(x=>{const dt=x.k.slice(4),y=new Date();y.setDate(y.getDate()-1);return{l:dt==dstr()?"Сегодня":dt==dstr(y)?"Вчера":new Date(dt+"T00:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",weekday:"short"}),t:x.e.reduce((s,e)=>s+e.cal,0),e:[...x.e].sort((a,b)=>a.time<b.time?1:-1)}});R()}
+function img(file,max,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{let w=i.width,h=i.height,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok({blob:b,url:c.toDataURL("image/jpeg",q)}):no(),"image/jpeg",q)};i.onerror=no;i.src=u})}
+const PROMPT=`Ты нутрициолог. По фото оцени блюдо. Ответь ТОЛЬКО JSON без markdown: {"dish_name":"название на русском","items":[{"name":"компонент","portion":"например 150 г","calories":0}],"total_calories":0,"protein_g":0,"fat_g":0,"carbs_g":0,"note":"допущения в 1 предложении"}. Если на фото нет еды: {"error":"Еда на фото не найдена"}. Числа целые, оценка реалистичная по видимой порции.`;
+async function onFile(f){if(!f)return;try{const big=await img(f,1024,.82),sm=await img(f,72,.5);S.scan={st:"load",pv:big.url,th:sm.url};R();
+ const sample=await claude.use("sample");if(!sample)throw new Error("na");
+ const res=await sample(PROMPT,{images:[big.blob],modelTier:"default",cache:false});
+ const t=res.text,j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+ if(j.error){S.scan.st="err";S.scan.msg=j.error}else{S.scan.st="ok";S.scan.r=j}}catch(e){S.scan.st="err";S.scan.msg=e&&e.code=="not_granted"?"Разрешите странице использовать Claude для анализа фото и повторите.":"Не получилось распознать блюдо. Попробуйте фото при хорошем свете и покрупнее."}R()}
+const A={
+ sw(){S.mode=S.mode=="signup"?"login":"signup";S.err="";R()},
+ auth(){const d=S.d,em=(d.email||"").trim().toLowerCase();
+  if(S.mode=="signup"){if(!(d.name||"").trim()||!em.includes("@")||(d.pw||"").length<4){S.err="Заполните имя, email и пароль (от 4 символов)";return R()}S.acc={name:d.name.trim(),email:em,pw:d.pw};ST.set("acc",S.acc)}
+  else{if(!S.acc){S.err="Аккаунт не найден. Создайте новый.";return R()}if(S.acc.email!=em||S.acc.pw!=d.pw){S.err="Неверный email или пароль";return R()}}
+  ST.set("session",1);S.err="";S.d={g:"f",a:"moderate",t:"keep"};S.prof=ST.get("prof");S.ph=S.prof?"home":"ob";S.ents=ST.get("log:"+dstr())||[];R()},
+ gen(e){S.d.g=e.dataset.v;R()},act(e){S.d.a=e.dataset.v;R()},goal(e){S.d.t=e.dataset.v;R()},
+ next(){S.step++;R()},back(){S.step--;R()},
+ fin(){const d=S.d;S.prof={g:d.g,b:d.b,h:+d.h,w:+d.w,a:d.a,t:d.t};S.prof.kcal=goalKcal(S.prof);ST.set("prof",S.prof);S.ph="home";S.ents=[];S.step=0;R()},
+ home(){S.ph="home";R()},stats(){S.ph="stats";S.days=null;R();loadStats()},
+ scan(){S.scan={st:"idle"};R()},close(){S.scan=null;S.set=false;R()},closeov(e,ev){if(ev.target===e){S.scan=null;S.set=false;R()}},
+ cam(){$("fc").click()},file(){$("ff").click()},retry(){S.scan={st:"idle"};R()},
+ add(){const r=S.scan.r;S.ents.unshift({id:Date.now(),time:tstr(),name:r.dish_name,cal:+r.total_calories||0,p:+r.protein_g||0,f:+r.fat_g||0,c:+r.carbs_g||0,th:S.scan.th});saveLog();S.scan=null;R()},
+ del(e){S.ents=S.ents.filter(x=>x.id!=e.dataset.v);saveLog();R()},
+ set(){S.d={w:S.prof.w,a:S.prof.a,t:S.prof.t};S.set=true;R()},
+ savep(){const p=S.prof;p.w=+S.d.w||p.w;p.a=S.d.a;p.t=S.d.t;p.kcal=goalKcal(p);ST.set("prof",p);S.set=false;R()},
+ logout(){ST.del("session");S.set=false;S.ph="auth";S.mode="login";S.d={g:"f",a:"moderate",t:"keep"};R()},
+ reset(){ST.keys("log:").forEach(ST.del);["prof","session","acc"].forEach(ST.del);S.acc=null;S.prof=null;S.ents=[];S.set=false;S.ph="auth";S.mode="signup";S.d={g:"f",a:"moderate",t:"keep"};R()}};
+app.addEventListener("click",ev=>{const el=ev.target.closest("[data-a]");if(el&&A[el.dataset.a]&&!(el.dataset.a=="closeov"&&ev.target!==el))A[el.dataset.a](el,ev)});
+app.addEventListener("input",ev=>{if(ev.target.dataset.k)S.d[ev.target.dataset.k]=ev.target.value});
+app.addEventListener("change",ev=>{if(ev.target.id=="fc"||ev.target.id=="ff")onFile(ev.target.files[0])});
+R();
+</script>
+</body>
+</html>
